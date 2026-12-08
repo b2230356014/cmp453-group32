@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/cmp453.group32.classroom/src-gen" creationIcons="false"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/cmp453.group32.classroom/src-gen" creationIcons="false"
     editDirectory="/cmp453.group32.classroom.edit/src-gen" editorDirectory="/cmp453.group32.classroom.editor/src-gen"
     modelPluginID="cmp453.group32.classroom" modelName="Classroom" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
     codeFormatting="true" importerID="org.eclipse.emf.importer.ecore" complianceLevel="25.0"
@@ -9,6 +10,67 @@
   <testsDirectory xsi:nil="true"/>
   <genPackages prefix="Classroom" basePackage="cmp453.group32" disposableProviderFactory="true"
       ecorePackage="classroom.ecore#/">
-    <genClasses ecoreClass="classroom.ecore#//Classroom"/>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="classroom.ecore#//EquipmentType">
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//EquipmentType/PROJECTOR"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//EquipmentType/LIGHT"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//EquipmentType/HVAC"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="classroom.ecore#//OperationState">
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//OperationState/INACTIVE"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//OperationState/ACTIVE"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="classroom.ecore#//OperationMode">
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//OperationMode/OFF"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//OperationMode/HEATING"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//OperationMode/COOLING"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//OperationMode/AUTOMATIC"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="classroom.ecore#//SensorType">
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//SensorType/OCCUPANCY"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//SensorType/TEMPERATURE"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//SensorType/ILLUMINANCE"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="classroom.ecore#//Days">
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//Days/MONDAY"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//Days/TUESDAY"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//Days/WEDNESDAY"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//Days/THURSDAY"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//Days/FRIDAY"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//Days/SATURDAY"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//Days/SUNDAY"/>
+    </genEnums>
+    <genClasses ecoreClass="classroom.ecore#//Classroom">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Classroom/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Classroom/capacity"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Classroom/floorNumber"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/equipments"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/sensors"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/courses"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/schedules"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="classroom.ecore#//NamedElement">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//NamedElement/name"/>
+    </genClasses>
+    <genClasses ecoreClass="classroom.ecore#//Equipment">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Equipment/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Equipment/type"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Equipment/state"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Equipment/mode"/>
+    </genClasses>
+    <genClasses ecoreClass="classroom.ecore#//Sensor">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/type"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/measurementInterval"/>
+    </genClasses>
+    <genClasses ecoreClass="classroom.ecore#//Course">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Course/code"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Course/registeredCount"/>
+    </genClasses>
+    <genClasses ecoreClass="classroom.ecore#//Schedule">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Schedule/day"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Schedule/startTime"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Schedule/endTime"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Schedule/course"/>
+    </genClasses>
   </genPackages>
 </genmodel:GenModel>
