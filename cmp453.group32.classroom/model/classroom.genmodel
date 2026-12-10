@@ -57,10 +57,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Classroom/floorNumber"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/equipments"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/sensors"/>
-      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/courses"/>
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/schedules"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/rules"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/simulation"/>
     </genClasses>
     <genClasses image="false" ecoreClass="classroom.ecore#//NamedElement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//NamedElement/name"/>
@@ -75,6 +72,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/id"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/type"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/measurementInterval"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/sensorValue"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//Course">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Course/code"/>
@@ -106,6 +104,12 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//SimulationConfig/timeStep"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//SimulationConfig/startDay"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//SimulationConfig/startTime"/>
+    </genClasses>
+    <genClasses ecoreClass="classroom.ecore#//SmartClassroomSystem">
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/courses"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/rules"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/classrooms"/>
+      <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/simulation"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>
