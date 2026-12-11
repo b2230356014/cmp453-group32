@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classroom:SmartClassroomSystem
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:classroom="http://www.hacettepe.edu.tr/cmp453/group32/classroom"
+    xsi:schemaLocation="http://www.hacettepe.edu.tr/cmp453/group32/classroom ../model/classroom.ecore">
+  <courses name="Software Engineering"
+      code="CENG301"
+      registeredCount="95"/>
+  <rules name="R-3"
+      priority="3">
+    <conditions
+        threshold="90.0"
+        sensor="//@classrooms.0/@sensors.0"
+        thresholdKind="PERCENT_OF_CAPACITY"/>
+    <actions
+        type="NOTIFY"
+        equipment="//@classrooms.0/@equipments.0"
+        message="Classroom occupancy is approaching its capacity limit."/>
+  </rules>
+  <rules name="R-1"
+      priority="2">
+    <conditions
+        sensor="//@classrooms.0/@sensors.0"/>
+    <conditions
+        threshold="26.0"
+        sensor="//@classrooms.0/@sensors.1"/>
+    <actions
+        type="SET_MODE"
+        targetMode="COOLING"
+        equipment="//@classrooms.0/@equipments.1"/>
+  </rules>
+  <rules name="R-1"
+      priority="1">
+    <conditions
+        operator="EQUAL"
+        sensor="//@classrooms.0/@sensors.0"
+        duration="10"/>
+    <actions
+        type="TURN_OFF"
+        equipment="//@classrooms.0/@equipments.1"/>
+  </rules>
+  <classrooms
+      name="ENG-101"
+      id="ENG-101"
+      floorNumber="1">
+    <equipments
+        id="P1"
+        state="ACTIVE"/>
+    <equipments
+        id="L1"
+        type="LIGHT"
+        state="ACTIVE"/>
+    <equipments
+        id="AC1"
+        type="HVAC"
+        mode="AUTOMATIC"/>
+    <sensors
+        id="OS1"
+        measurementInterval="5"/>
+    <sensors
+        id="OS1"
+        type="TEMPERATURE"
+        measurementInterval="5"/>
+    <sensors
+        id="IS1"
+        type="ILLUMINANCE"
+        measurementInterval="5"/>
+    <schedules
+        startTime="540"
+        endTime="480"
+        course="CENG301"/>
+  </classrooms>
+  <simulation
+      duration="120"
+      startTime="540"
+      classroom="ENG-101"/>
+</classroom:SmartClassroomSystem>
