@@ -50,6 +50,11 @@
       <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ActionType/TURN_ON"/>
       <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ActionType/TURN_OFF"/>
       <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ActionType/SET_MODE"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ActionType/NOTIFY"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="classroom.ecore#//ThresholdKind">
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ThresholdKind/ABSOLUTE"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ThresholdKind/PERCENT_OF_CAPACITY"/>
     </genEnums>
     <genClasses ecoreClass="classroom.ecore#//Classroom">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Classroom/id"/>
@@ -72,7 +77,6 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/id"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/type"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/measurementInterval"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Sensor/sensorValue"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//Course">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Course/code"/>
@@ -93,17 +97,21 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Condition/operator"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Condition/threshold"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Condition/sensor"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Condition/duration"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Condition/thresholdKind"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//Action">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/type"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/targetMode"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Action/equipment"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/message"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//SimulationConfig">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//SimulationConfig/duration"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//SimulationConfig/timeStep"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//SimulationConfig/startDay"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//SimulationConfig/startTime"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//SimulationConfig/classroom"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//SmartClassroomSystem">
       <genFeatures children="true" createChild="true" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/courses"/>
