@@ -74,6 +74,5 @@
   </classrooms>
   <simulation
       duration="120"
-      startTime="540"
-      classroom="ENG-101"/>
+      startTime="540"/>
 </classroom:SmartClassroomSystem>
